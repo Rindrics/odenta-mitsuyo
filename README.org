@@ -1,1 +1,68 @@
 #+TITLE: odenta-mitsuyo
+#+AUTHOR: Akira Hayashi
+#+EXPORT_DOCX: t
+
+* Overview
+
+odenta-mitsuyo is an Emacs package that automatically converts Org-mode documents to Word format (~.docx~).
+It performs automatic conversion on file save, streamlining collaboration and document distribution.
+
+* Features
+
+- Automatic Word conversion on Org file save
+- Export control via file properties
+- Support for Org's standard export exclusion features ([[https://orgmode.org/manual/Comment-Lines.html#Comment-Lines-1][COMMENT lines]] and [[https://orgmode.org/manual/Export-Settings.html#index-EXCLUDE_005fTAGS_002c-keyword][~:noexport:~ tags]])
+
+#+BEGIN_COMMENT
+Hello from comment block
+#+END_COMMENT
+
+** This heading won't be exported                                 :noexport:
+
+* Requirements
+
+- Pandoc (must be installed on your system)
+
+* Usage
+
+** Basic Usage
+
+1. Add property to the top of your Org file:
+
+#+begin_example
+#+EXPORT_DOCX: t
+#+end_example
+
+2. Enable the minor mode:
+
+#+begin_src emacs-lisp
+M-x odenta-mitsuyo-mode
+#+end_src
+
+3. When you save the file, a ~.docx~ file will be generated in the same directory
+
+** Auto-enable
+
+To automatically enable the minor mode for all Org files:
+
+#+begin_src emacs-lisp
+(add-hook 'org-mode-hook #'odenta-mitsuyo-mode)
+#+end_src
+
+* Configuration
+
+No customizable variables yet (planned for future versions).
+
+* Roadmap
+
+- [ ] Customizable export directory
+- [ ] Export specific headings only
+- [ ] Simultaneous export to LaTeX/PDF formats
+
+* License
+
+MIT License
+
+* Contributing
+
+Issues and Pull Requests are welcome.
